@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="كورساتي — خطوة واحدة في اليوم لكل كورس">
+<title>كورساتي</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{--navy:#0b1f3a;--navy2:#14406b;--gold:#c9a227;--ink:#101f2e;--muted:#6b7a8c;--bg:#eef2f7;--card:#fff;--ok:#1f7a4d;--warn:#b3261e;--line:#dde5ee}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;padding-bottom:88px}
+  header{background:linear-gradient(140deg,var(--navy),var(--navy2));color:#fff;padding:18px;border-bottom:3px solid var(--gold)}
+  header .brand{display:flex;align-items:center;gap:12px}
+  header .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:19px;flex:0 0 auto}
+  header .txt{flex:1;text-align:right;min-width:0}
+  header h1{margin:0;font-size:20px;font-weight:800}
+  header p{margin:4px 0 0;font-size:12.5px;color:#c8d6e8}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .card{background:var(--card);border-radius:16px;padding:15px;margin-top:13px;box-shadow:0 1px 2px rgba(16,31,46,.06),0 6px 18px rgba(16,31,46,.05);border:1px solid var(--line)}
+  .card h2{margin:0 0 11px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:17px;border-radius:3px;background:var(--gold)}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+  input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px;font-family:inherit;font-size:15px;color:var(--ink);background:#fbfcfe}
+  input:focus,select:focus{outline:none;border-color:var(--gold);background:#fff}
+  input[type=url]{direction:ltr;text-align:left;font-size:13.5px}
+  .row{display:flex;gap:9px;margin-top:12px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{flex:1;border-radius:12px;padding:13px 10px;font-size:14.5px;font-weight:800;border:0}
+  .primary{background:var(--navy);color:#fff}
+  .ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .done{background:var(--ok);color:#fff}
+  .today{border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf6,#fff);border-radius:16px;padding:16px;margin-top:13px}
+  .today .time{font-size:13px;color:#8a6410;font-weight:800}
+  .today h3{margin:6px 0 4px;font-size:18px;font-weight:800;color:var(--navy)}
+  .today .step{font-size:14.5px;color:#33455a;margin:0 0 4px}
+  .today .plat{font-size:12px;color:var(--muted)}
+  .streak{display:flex;gap:8px;margin-top:12px}
+  .stat{flex:1;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+  .stat b{display:block;font-size:19px;color:var(--navy)} .stat span{font-size:11px;color:var(--muted);font-weight:700}
+  .course{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;background:#fff}
+  .course .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+  .course h3{margin:0;font-size:15px;font-weight:800;color:var(--navy)}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#5c6f85;white-space:nowrap}
+  .badge.active{background:#fdf0d9;color:#8a6410}
+  .badge.done{background:#e3f4ea;color:var(--ok)}
+  .course .meta{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .course .next{font-size:13px;color:#33455a}
+  .course .acts{display:flex;gap:7px;margin-top:9px}
+  .course .acts a,.course .acts button{font-size:11.5px;font-weight:700;border-radius:9px;padding:6px 10px;border:1px solid var(--line);background:#fbfcfe;color:var(--navy);text-decoration:none;cursor:pointer}
+  .bar{height:6px;border-radius:6px;background:#e8eef6;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--gold)}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(20px);background:#101f2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:40;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+  nav.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -4px 18px rgba(16,31,46,.07)}
+  nav.tabs button{flex:1;background:none;border:0;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px}
+  nav.tabs button .ic{font-size:19px;line-height:1}
+  nav.tabs button[aria-selected=true]{color:var(--navy)}
+  .foot{text-align:center;font-size:11px;color:var(--muted);margin:16px 0 8px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+  <div class="logo">ك</div>
+  <div class="txt"><h1>كورساتي</h1><p>خطوة واحدة في اليوم — مش جدول كبير</p></div>
+</div></div></header>
+
+<main class="wrap">
+  <section id="view-today">
+    <div class="card" style="margin-top:13px">
+      <h2>النهاردة</h2>
+      <div id="todayBox"></div>
+      <div class="streak">
+        <div class="stat"><b id="stStreak">0</b><span>أيام متتابعة</span></div>
+        <div class="stat"><b id="stDone">0</b><span>خطوات خلصت</span></div>
+        <div class="stat"><b id="stActive">0</b><span>كورسات شغالة</span></div>
+      </div>
+    </div>
+    <div class="card"><h2>بعد النهاردة</h2><div id="nextUp"></div></div>
+  </section>
+
+  <section id="view-courses" hidden>
+    <div class="card"><h2>كل الكورسات</h2><div id="courseList"></div></div>
+    <div class="card"><h2>كورس جديد</h2>
+      <label for="cName">اسم الكورس</label><input id="cName" type="text" placeholder="مثال: English for Career Development">
+      <label for="cPlat">المنصة</label><input id="cPlat" type="text" placeholder="OPEN / Saylor / Skillshop…">
+      <label for="cUrl">لينك الكورس</label><input id="cUrl" type="url" placeholder="https://…">
+      <label for="cTime">ميعاد الحصة اليومي</label><input id="cTime" type="time" value="20:15">
+      <label for="cUnits">عدد الوحدات</label><input id="cUnits" type="number" min="1" value="10">
+      <label for="cNext">الخطوة الجاية</label><input id="cNext" type="text" placeholder="الوحدة ١: البحث عن شغل">
+      <div class="row"><button class="btn primary" id="btnAdd">ضيف الكورس</button></div>
+    </div>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card"><h2>النسخة الاحتياطية</h2>
+      <div class="row"><button class="btn ghost" id="btnExport">نزّل نسخة JSON</button><button class="btn ghost" id="btnImport">رجّع نسخة</button></div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <p class="hint">كل حاجة على الموبايل. النسخة دي لو غيّرتي الجهاز.</p>
+      <div class="row"><button class="btn ghost" id="btnReset">صفّر السلسلة</button></div>
+    </div>
+    <div class="card"><h2>إزاي بيشتغل</h2>
+      <p class="hint">كل كورس ليه ميعاد يومي وخطوة واحدة. شاشة «النهاردة» بتعرض أقرب خطوة بس. لما تدوسي «خلصت» الخطوة بتتسجل، الكورس بيتقدم وحدة، والسلسلة بتزيد. لو فوّتي يوم، السلسلة بتبدأ من جديد — من غير لوم.</p>
+    </div>
+  </section>
+  <p class="foot">كورساتي — بياناتك على موبايلك</p>
+</main>
+
+<div class="toast" id="toast"></div>
+<nav class="tabs">
+  <button data-view="today" aria-selected="true"><span class="ic">📌</span>النهاردة</button>
+  <button data-view="courses" aria-selected="false"><span class="ic">📚</span>الكورسات</button>
+  <button data-view="settings" aria-selected="false"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+<script>
+(function(){
+  "use strict";
+  var KEY="courses.v1";
+  var SEED={courses:[
+    {id:"c1",name:"English for Career Development",plat:"OPEN (Canvas)",url:"https://learning.edx.org/",time:"20:15",units:5,current:1,next:"الوحدة ١: البحث عن شغل",status:"active"},
+    {id:"c2",name:"Oxford Saïd — AI and digital transformation",plat:"Arab AI Gov",url:"https://arab-ai-gov.masarlearning.com/",time:"21:00",units:6,current:2,next:"الوحدة ٢: بيانات الجمهور",status:"active"},
+    {id:"c3",name:"Saylor ESL002",plat:"Saylor",url:"https://learn.saylor.org/",time:"20:15",units:8,current:0,next:"الوحدة ١: القراءة",status:"idle"}
+  ],log:[]};
+  var state=load();
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var s=JSON.parse(r);if(!s.courses)s.courses=[];if(!s.log)s.log=[];return s;}return JSON.parse(JSON.stringify(SEED));}catch(e){return JSON.parse(JSON.stringify(SEED));}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("مش قادر أحفظ");}}
+  function $(id){return document.getElementById(id);}
+  function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function doneToday(cid){var k=dayKey();return state.log.some(function(l){return l.day===k&&l.course===cid;});}
+  function streak(){
+    var days={};state.log.forEach(function(l){days[l.day]=1;});
+    var n=0,d=new Date();
+    if(!days[dayKey(d)])d.setDate(d.getDate()-1);
+    while(days[dayKey(d)]){n++;d.setDate(d.getDate()-1);}
+    return n;
+  }
+  function activeCourses(){return state.courses.filter(function(c){return c.status==="active";});}
+  function sortedToday(){
+    var list=activeCourses().slice().sort(function(a,b){return (a.time||"23:59").localeCompare(b.time||"23:59");});
+    return list;
+  }
+  function renderToday(){
+    var list=sortedToday(),box=$("todayBox");
+    var pending=list.filter(function(c){return !doneToday(c.id);});
+    if(!state.courses.length){box.innerHTML='<div class="empty">لسه مفيش كورس. روحي «الكورسات» وضيفي أول واحد.</div>';}
+    else if(!list.length){box.innerHTML='<div class="empty">مفيش كورس شغال. فعّلي واحد من «الكورسات».</div>';}
+    else if(!pending.length){box.innerHTML='<div class="today" style="border-color:#1f7a4d"><div class="time">تم لليوم ✓</div><h3>خلصتي كل خطوات النهاردة</h3><p class="step">استريحي، وبكرة خطوة جديدة.</p></div>';}
+    else{
+      var c=pending[0];
+      box.innerHTML='<div class="today"><div class="time">'+esc(c.time||"")+' · '+esc(c.plat||"")+'</div>'+
+        '<h3>'+esc(c.name)+'</h3><p class="step">'+esc(c.next||"افتحي الكورس وابدأي")+'</p>'+
+        '<p class="plat">الوحدة '+esc(String((c.current||0)+1))+' من '+esc(String(c.units||0))+'</p>'+
+        '<div class="bar"><i style="width:'+Math.round(((c.current||0)/(c.units||1))*100)+'%"></i></div>'+
+        '<div class="row"><a class="btn primary" style="text-align:center;text-decoration:none;display:block;line-height:1.4" href="'+esc(c.url||"#")+'" target="_blank" rel="noopener">افتحي الكورس</a>'+
+        '<button class="btn done" data-done="'+c.id+'">خلصت ✓</button></div></div>';
+      var b=box.querySelector("[data-done]");if(b)b.onclick=function(){complete(c.id);};
+    }
+    $("stStreak").textContent=streak();
+    $("stDone").textContent=state.log.length;
+    $("stActive").textContent=activeCourses().length;
+    var nx=$("nextUp");
+    if(pending.length>1){
+      nx.innerHTML=pending.slice(1,4).map(function(c){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eef2f7"><span style="font-size:13.5px">'+esc(c.name)+'</span><span style="font-size:12px;color:#6b7a8c">'+esc(c.time||"")+'</span></div>';}).join("");
+    } else { nx.innerHTML='<div class="empty" style="padding:12px">مفيش حاجة تانية النهاردة.</div>'; }
+  }
+  function complete(cid){
+    var c=state.courses.filter(function(x){return x.id===cid;})[0];if(!c)return;
+    if(doneToday(cid)){toast("مسجلة خلاص النهاردة");return;}
+    state.log.push({day:dayKey(),course:cid,at:Date.now()});
+    c.current=Math.min((c.current||0)+1,c.units||99);
+    if(c.current>=(c.units||0)){c.status="done";}
+    save();renderToday();renderCourses();toast("اتسجلت ✓ وحدة "+(c.current)+" خلصت");
+  }
+  function renderCourses(){
+    var box=$("courseList");
+    if(!state.courses.length){box.innerHTML='<div class="empty">مفيش كورسات بعد.</div>';return;}
+    box.innerHTML="";
+    state.courses.forEach(function(c){
+      var d=document.createElement("div");d.className="course";
+      var badge=c.status==="done"?'<span class="badge done">خلص</span>':(c.status==="active"?'<span class="badge active">شغال</span>':'<span class="badge">واقف</span>');
+      d.innerHTML='<div class="top"><h3>'+esc(c.name)+'</h3>'+badge+'</div>'+
+        '<div class="meta">'+esc(c.plat||"")+(c.time?" · "+esc(c.time):"")+' · الوحدة '+esc(String(c.current||0))+' من '+esc(String(c.units||0))+'</div>'+
+        '<div class="next">'+esc(c.next||"")+'</div>'+
+        '<div class="bar"><i style="width:'+Math.round(((c.current||0)/(c.units||1))*100)+'%"></i></div>'+
+        '<div class="acts"><a href="'+esc(c.url||"#")+'" target="_blank" rel="noopener">افتح</a>'+
+        '<button data-tog="'+c.id+'">'+(c.status==="active"?"وقّف":"فعّل")+'</button>'+
+        '<button data-edit="'+c.id+'">عدّل الخطوة</button>'+
+        '<button data-del="'+c.id+'">امسح</button></div>';
+      box.appendChild(d);
+    });
+    box.querySelectorAll("[data-tog]").forEach(function(b){b.onclick=function(){var c=byId(b.getAttribute("data-tog"));c.status=c.status==="active"?"idle":"active";save();renderCourses();renderToday();};});
+    box.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(!confirm("تمسح الكورس؟"))return;state.courses=state.courses.filter(function(x){return x.id!==b.getAttribute("data-del");});save();renderCourses();renderToday();};});
+    box.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var c=byId(b.getAttribute("data-edit"));var v=prompt("الخطوة الجاية",c.next||"");if(v===null)return;c.next=v;save();renderCourses();renderToday();};});
+  }
+  function byId(id){return state.courses.filter(function(x){return x.id===id;})[0];}
+  function show(v){
+    ["today","courses","settings"].forEach(function(x){$("view-"+x).hidden=(x!==v);});
+    document.querySelectorAll("nav.tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-view")===v));});
+    if(v==="today")renderToday();
+    if(v==="courses")renderCourses();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-view"));};});
+  $("btnAdd").onclick=function(){
+    var n=$("cName").value.trim();if(!n){toast("اكتبي اسم الكورس");return;}
+    state.courses.push({id:"c"+Date.now(),name:n,plat:$("cPlat").value.trim(),url:$("cUrl").value.trim(),time:$("cTime").value||"20:15",units:parseInt($("cUnits").value,10)||10,current:0,next:$("cNext").value.trim(),status:"active"});
+    ["cName","cPlat","cUrl","cNext"].forEach(function(id){$(id).value="";});
+    save();renderCourses();renderToday();toast("اتضاف ✓");show("courses");
+  };
+  $("btnExport").onclick=function(){var b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="courses-"+dayKey()+".json";a.click();URL.revokeObjectURL(a.href);toast("نزلت ✓");};
+  $("btnImport").onclick=function(){$("importFile").click();};
+  $("importFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);if(!s.courses)throw 0;state=s;if(!state.log)state.log=[];save();renderCourses();renderToday();toast("رجعت ✓");}catch(x){toast("الملف مش نسخة صحيحة");}};r.readAsText(f);};
+  $("btnReset").onclick=function(){if(!confirm("تصفير السلسلة والسجل؟"))return;state.log=[];save();renderToday();toast("اتصفّر");};
+  renderToday();renderCourses();
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
+})();
+</script>
+</body>
+</html>
