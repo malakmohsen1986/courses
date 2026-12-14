@@ -145,6 +145,7 @@
     var changed=false;
     if(!c){if(s.ecdSeeded)return false;c={id:"c-ecd",name:ECD.name,plat:ECD.plat,url:"",time:"20:15",current:0,status:"active"};s.courses.push(c);changed=true;}
     c.key="ecd";
+    if(c.demo){c.demo=false;changed=true;}
     if(c.ecdSig!==ECD.sig){
       var k=Math.min(c.current||0,ECD.steps.length);
       c.plan=ECD.steps.map(function(x){return x.t;});
