@@ -181,7 +181,7 @@
     var n=units(c),k=cur(c);
     if(!n)return "من غير وحدات محددة";
     if(k>=n)return "خلصتي الكورس ✓";
-    if(k===0)return "لسه ما بدأتيش · "+ar(n)+" وحدات";
+    if(k===0)return "لسه ما بدأتيش · "+ar(n)+(n>=11?" وحدة":" وحدات");
     return "الوحدة "+ar(k+1)+" من "+ar(n);
   }
   function nextTitle(c){
