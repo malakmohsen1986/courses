@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="كورساتي — خطوة واحدة في اليوم لكل كورس">
+<title>كورساتي</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{--navy:#0b1f3a;--navy2:#14406b;--gold:#c9a227;--ink:#101f2e;--muted:#6b7a8c;--bg:#eef2f7;--card:#fff;--ok:#1f7a4d;--warn:#b3261e;--line:#dde5ee}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;padding-bottom:88px}
+  header{background:linear-gradient(140deg,var(--navy),var(--navy2));color:#fff;padding:18px;border-bottom:3px solid var(--gold)}
+  header .brand{display:flex;align-items:center;gap:12px}
+  header .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:19px;flex:0 0 auto}
+  header .txt{flex:1;text-align:right;min-width:0}
+  header h1{margin:0;font-size:20px;font-weight:800}
+  header p{margin:4px 0 0;font-size:12.5px;color:#c8d6e8}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .card{background:var(--card);border-radius:16px;padding:15px;margin-top:13px;box-shadow:0 1px 2px rgba(16,31,46,.06),0 6px 18px rgba(16,31,46,.05);border:1px solid var(--line)}
+  .card h2{margin:0 0 11px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:17px;border-radius:3px;background:var(--gold)}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+  input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px;font-family:inherit;font-size:15px;color:var(--ink);background:#fbfcfe}
+  input:focus,select:focus{outline:none;border-color:var(--gold);background:#fff}
+  input[type=url]{direction:ltr;text-align:left;font-size:13.5px}
+  .row{display:flex;gap:9px;margin-top:12px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{flex:1;border-radius:12px;padding:13px 10px;font-size:14.5px;font-weight:800;border:0}
+  .primary{background:var(--navy);color:#fff}
+  .ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .done{background:var(--ok);color:#fff}
+  .today{border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf6,#fff);border-radius:16px;padding:16px;margin-top:13px}
+  .today .time{font-size:13px;color:#8a6410;font-weight:800}
+  .today h3{margin:6px 0 4px;font-size:18px;font-weight:800;color:var(--navy)}
+  .today .step{font-size:14.5px;color:#33455a;margin:0 0 4px}
+  .today .plat{font-size:12px;color:var(--muted)}
+  .today .mod{font-size:11.5px;color:#8a6410;font-weight:800;margin:0 0 6px}
+  .today .sum{font-size:13.5px;color:#33455a;background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin:9px 0 0;line-height:1.9;white-space:pre-line}
+  .today .q{margin-top:8px;background:#fff8e8;border:1px solid #f0dfb6;border-radius:11px;padding:9px 11px;font-size:13.5px;color:#7a5500;font-weight:700;line-height:1.85}
+  .today .q b{color:#8a5b00}
+  .streak{display:flex;gap:8px;margin-top:12px}
+  .stat{flex:1;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+  .stat b{display:block;font-size:19px;color:var(--navy)} .stat span{font-size:11px;color:var(--muted);font-weight:700}
+  .course{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;background:#fff}
+  .course .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+  .course h3{margin:0;font-size:15px;font-weight:800;color:var(--navy)}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#5c6f85;white-space:nowrap}
+  .badge.active{background:#fdf0d9;color:#8a6410}
+  .badge.done{background:#e3f4ea;color:var(--ok)}
+  .course .meta{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .course .next{font-size:13px;color:#33455a}
+  .course .acts{display:flex;gap:7px;margin-top:9px}
+  .course .acts a,.course .acts button{font-size:11.5px;font-weight:700;border-radius:9px;padding:6px 10px;border:1px solid var(--line);background:#fbfcfe;color:var(--navy);text-decoration:none;cursor:pointer}
+  .bar{height:6px;border-radius:6px;background:#e8eef6;overflow:hidden;margin-top:6px}
+  .badge.demo{background:#fff4dc;color:#8a5b00}
+  .demoBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff8e8;border:1px solid #f0dfb6;border-radius:11px;padding:9px 11px;margin-bottom:10px;font-size:12px;color:#7a5500;font-weight:700}
+  .demoBar button{border:1px solid #e6cf9c;background:#fff;color:#7a5500;border-radius:9px;padding:6px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .bar i{display:block;height:100%;background:var(--gold)}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(20px);background:#101f2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:40;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+  nav.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -4px 18px rgba(16,31,46,.07)}
+  nav.tabs button{flex:1;background:none;border:0;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px}
+  nav.tabs button .ic{font-size:19px;line-height:1}
+  nav.tabs button[aria-selected=true]{color:var(--navy)}
+  .foot{text-align:center;font-size:11px;color:var(--muted);margin:16px 0 8px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+  <div class="logo">ك</div>
+  <div class="txt"><h1>كورساتي</h1><p>خطوة واحدة في اليوم — مش جدول كبير</p></div>
+</div></div></header>
+
+<main class="wrap">
+  <section id="view-today">
+    <div class="card" style="margin-top:13px">
+      <h2>النهاردة</h2>
+      <div id="todayBox"></div>
+      <div class="streak">
+        <div class="stat"><b id="stStreak">0</b><span>أيام متتابعة</span></div>
+        <div class="stat"><b id="stDone">0</b><span>خطوات خلصت</span></div>
+        <div class="stat"><b id="stActive">0</b><span>كورسات شغالة</span></div>
+      </div>
+    </div>
+    <div class="card"><h2>بعد النهاردة</h2><div id="nextUp"></div></div>
+  </section>
+
+  <section id="view-courses" hidden>
+    <div class="card"><h2>كل الكورسات</h2><div id="courseList"></div></div>
+    <div class="card"><h2>كورس جديد</h2>
+      <label for="cName">اسم الكورس</label><input id="cName" type="text" placeholder="مثال: English for Career Development">
+      <label for="cPlat">المنصة</label><input id="cPlat" type="text" placeholder="OPEN / Saylor / Skillshop…">
+      <label for="cUrl">لينك الكورس</label><input id="cUrl" type="url" placeholder="https://…">
+      <label for="cTime">ميعاد الحصة اليومي (٢٤ ساعة)</label><input id="cTime" type="text" inputmode="numeric" placeholder="20:15" value="20:15">
+      <label for="cUnits">عدد الوحدات (اختياري — بتتحسب من العناوين لو كتبتيها)</label><input id="cUnits" type="number" min="0" value="0" placeholder="0">
+      <label for="cCurrent">الوحدة الحالية (٠ = لسه ما بدأتيش)</label><input id="cCurrent" type="number" min="0" value="0">
+      <label for="cPlan">عناوين الوحدات — كل سطر وحدة</label>
+      <textarea id="cPlan" rows="4" style="min-height:96px" placeholder="الوحدة ١: مهاراتك واهتماماتك&#10;الوحدة ٢: البروفايل"></textarea>
+      <p class="hint" style="font-size:12px;color:#6b7a8c;margin:6px 0 0">لو كتبتي عناوين، هي اللي بتحدد عدد الوحدات. لو سيبتيها فاضية، العدد اللي فوق هو اللي بيتعمل (وحدات من غير أسماء وتسمّيها بعدين). لو الاتنين صفر، الكورس بيتعمل من غير وحدات.</p>
+      <div class="row"><button class="btn primary" id="btnAdd">ضيف الكورس</button></div>
+    </div>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card"><h2>النسخة الاحتياطية</h2>
+      <div class="row"><button class="btn ghost" id="btnExport">نزّل نسخة JSON</button><button class="btn ghost" id="btnImport">رجّع نسخة</button></div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <p class="hint">كل حاجة على الموبايل. النسخة دي لو غيّرتي الجهاز.</p>
+      <div class="row"><button class="btn ghost" id="btnReset">صفّر السلسلة</button></div>
+    </div>
+    <div class="card"><h2>إزاي بيشتغل</h2>
+      <p class="hint">كل كورس ليه ميعاد يومي وخطوة واحدة. شاشة «النهاردة» بتعرض أقرب خطوة بس. لما تدوسي «خلصت» الخطوة بتتسجل، الكورس بيتقدم وحدة، والسلسلة بتزيد. لو فوّتي يوم، السلسلة بتبدأ من جديد — من غير لوم.</p>
+    </div>
+  </section>
+  <p class="foot">كورساتي — بياناتك على موبايلك</p>
+</main>
+
+<div class="toast" id="toast"></div>
+<nav class="tabs">
+  <button data-view="today" aria-selected="true"><span class="ic">📌</span>النهاردة</button>
+  <button data-view="courses" aria-selected="false"><span class="ic">📚</span>الكورسات</button>
+  <button data-view="settings" aria-selected="false"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+<script>
+(function(){
+  "use strict";
+  var KEY="courses.v2", OLD="courses.v1";
+  var SEED={courses:[
+    {id:"c1",demo:true,name:"English for Career Development",plat:"OPEN (Canvas)",url:"",time:"20:15",plan:["مهاراتك واهتماماتك","البروفايل المكتوب","إعلانات الشغل","الـCV والخطاب","الشبكة والمقابلة"],current:0,status:"active"},
+    {id:"c2",demo:true,name:"Oxford Saïd — AI and digital transformation",plat:"Arab AI Gov",url:"https://arab-ai-gov.masarlearning.com/",time:"21:00",plan:["التحول الرقمي مش رقمنة","بيانات الجمهور مسؤولية","خدمة إعلامية ميسّرة","الحكومة والذكاء الاصطناعي","السياسات والأخلاقيات","المشروع الختامي"],current:1,status:"active"},
+    {id:"c3",demo:true,name:"Saylor ESL002",plat:"Saylor",url:"https://learn.saylor.org/",time:"20:15",plan:["القراءة","المفردات","الاستماع","الكتابة","القواعد","المراجعة","الاختبار التجريبي","الاختبار النهائي"],current:0,status:"active"}
+  ],log:[]};
+  var ECD={"name":"English for Career Development","plat":"OPEN (Canvas)","sig":"ecd-f213880feb","steps":[{"t":"الدرس ١ — Job Search Overview","m":"Module 1 · الدخول لسوق العمل","s":["البحث عن شغل مش خطوة واحدة، ده ٧ خطوات ورا بعض.","١. تعرفي مهاراتك واهتماماتك.","٢. تعملي بروفايل مكتوب (تعليم، شغل قديم، تدريب، هوايات).","٣. تدوري على إعلانات الشغل وتقارنيها بمهاراتك.","٤. تكتبي الـCV. ٥. تكتبي خطاب تقديم.","٦. Networking (تتعرفي على ناس في مجالك). ٧. المقابلة."],"q":"إنتي أقوى في أنهي خطوة من السبع؟ (ردّي برقم)"},{"t":"الدرس ٢ — Interests and Skills","m":"Module 1 · الدخول لسوق العمل","s":["الاهتمامات: مواضيع أو حاجات بتحبي تعرفي عنها أكتر، أو أنشطة بتعمليها في وقتك.","المهارات: القدرة على عمل حاجة كويس — فيه طبيعية وفيه متعلمة.","المهارات ٣ أنواع: حاجات بتعرفي تعمليها (زي السواقة)، حاجات بتعرفيها (زي مادة درستيها)، وصفات في طريقة تصرفك (زي الالتزام بالوقت).","كتير من مدربي الكارير بيقولوا إن اهتماماتك بتوصلك لمهاراتك."],"q":"اكتبي ٣ حاجات بتحبي تتعلمي عنها، و٣ حاجات بتحبي تعمليها."},{"t":"الدرس ٣ — Vocabulary and Word Forms","m":"Module 1 · الدخول لسوق العمل","s":["الكلمات مقسومة ٣ خانات: حاجات، أفعال، ناس.","حاجات: occupation (شغل معين)، career (مسار شغل طويل بتدريب)، employment (الشغل بصفة عامة)، job application (طلب توظيف مكتوب).","أفعال: search (تدوري)، apply (تقدمي رسمي)، interview (مقابلة)، be hired (يتوظفي)، work.","ناس: job seeker (بيدور على شغل)، candidate/applicant (متقدم)، employer (اللي بيوظف)، employee (الموظف).","فرق مهم: employer = اللي بيوظف، employee = اللي اتوظف."],"q":"في جملة واحدة، إيه الفرق بين employer و employee؟"},{"t":"الدرس ٤ — Choosing the Job That's the Best Fit","m":"Module 1 · الدخول لسوق العمل","s":["فيه ٦ أنواع اهتمامات، وكل نوع بيرتبط بشغل معين:","١. عملي (تشتيلي بإيديكي وتتحركي) — مطاعم، إنشاءات، زراعة.","٢. تفكيري (تحليلي، مستقل) — بحث علمي، محاسبة.","٣. إبداعي (أفكار جديدة وقواعد أقل) — تصميم، أزياء، فنون.","٤. مساعدة (شغل مع الناس وفرق) — تعليم، صحة.","٥. إقناع (كلام وبيع أفكار) — مبيعات، تسويق، إدارة.","٦. تنظيم (جداول وقواعد ووضوح) — إدارة أعمال، إدارة، بحث.","شغلين مختلفين ممكن يستخدموا نفس المهارات."],"q":"أنهي نوع من الستة أقرب لك؟ (ردّي برقم)"},{"t":"الدرس ٥ — Present Simple vs Present Progressive","m":"Module 1 · الدخول لسوق العمل","s":["الـ Present Simple لحاجة بتحصل دايمًا أو عادة: I work at a university. الفعل بيبقى في أصله، وبس بنزوّد s/es مع he/she/it.","الـ Present Progressive لحاجة بتحصل دلوقتي: I am typing an email. التكوين: am/is/are + الفعل + ing.","الفرق كله في الوقت: دايمًا مقابل دلوقتي."],"q":"اكتبي جملتين عن شغلك: واحدة present simple وواحدة present progressive."},{"t":"الدرس ٦ — Understanding a Job Advertisement","m":"Module 1 · الدخول لسوق العمل","s":["إعلانات الشغل بتلاقيها في الجرايد ومواقع الوظائف ومواقع الشركات نفسها.","ركّزي على عنوان وظيفة قريب من مجالك عشان تزوّدي فرصك في المقابلة.","في الإعلان دوّري على: المتطلبات (requirements) — مؤهل، خبرة، مهارات. المهام (duties/responsibilities). وإزاي تقدمي (إيميل أو فاكس، وتبعتيله إيه).","\"Qualified\" يعني عندك الحد الأدنى المطلوب للوظيفة."],"q":"في إعلان شغل، إيه أول ٣ حاجات تدوري عليها؟"},{"t":"الدرس ٧ — Phrases to Compare Similarities","m":"Module 1 · الدخول لسوق العمل","s":["٣ عبارات للمقارنة:","١. are similar because … (Doctors and teachers are similar because they work with people)","٢. have something in common (They have skills and interests in common)","٣. both … and … (Both doctors and teachers work with people)"],"q":"اكتبي جملة بـ both … and … عن وظيفتين."},{"t":"الدرس ٨ — Phrases to Contrast Differences","m":"Module 1 · الدخول لسوق العمل","s":["٣ عبارات للفرق:","١. are different because …","٢. unlike … (Unlike doctors, many teachers finish in four years)","٣. but / whereas — but في الكلام العادي، whereas أكثر رسمية."],"q":"اكتبي جملة بـ whereas تقارني بيها الشغل في مصر وأمريكا."},{"t":"قراءة اختيارية — SMART Goals","m":"Module 1 · الدخول لسوق العمل","s":["SMART = Specific (محدد) · Measurable (يتقاس) · Attainable (ممكن) · Relevant (مهم ليكي) · Timely (له وقت).","أمثلة أهداف: تزويدي معرفة وتدريب، زيادة الدخل، تحسين طريقة الشغل، خبرات جديدة، منصب قيادي.","نصايح: اكتبي الخطوات، حددي مواعيد، كافئي نفسك، ولاقي حد يتابع معاكي."],"q":"هدف واحد ليكي في ٢٠٢٧، مكتوب بصيغة SMART في سطر."},{"t":"مفردات الموديول","m":"Module 2 · السيرة الذاتية","s":["contact information: عنوانك البريدي وإيميلك وتليفونك.","develop: تطوّري حاجة وتكبّريها.","draft: تعملي نسخة أولى من نص.","edit: تصححي أو تعدّلي مستند مكتوب.","positive first impression: انطباع أول كويس.","postal address: رقم البيت والشارع والمدينة والبلد والكود.","stand out: تبان أحسن من غيرك.","summary: فقرة قصيرة بأقوى ما عندك."],"q":"إيه الفرق بين draft و edit؟"},{"t":"الدرس ١ — What Is a Resume?","m":"Module 2 · السيرة الذاتية","s":["الـCV مستند مكتوب فيه خبرتك وتعليمك ومهاراتك، صفحة أو صفحتين.","المصححين بيقروا CV كتير، فبيدوروا على كلمات مفتاحية عشان يقرروا يعملوا مقابلة ولا لأ.","٣ أسباب تكتبي CV كويس: (١) انطباع أول قوي، (٢) تبرزي مهاراتك وإنجازاتك، (٣) توصلي للمقابلة.","مؤهلاتك لازم تطابق الإعلان — لو مطلوب ٥ سنين خبرة مبيعات، اكتبيها بوضوح."],"q":"إيه أهم سبب من التلاتة بالنسبة لك دلوقتي؟"},{"t":"الدرس ٢ — Parts of a Resume","m":"Module 2 · السيرة الذاتية","s":["قبل الأجزاء: خلي الـCV سهل القراية — مساحات بيضاء، نقط، وخطين بالكتير.","٤ أجزاء أساسية: (١) الاسم وبيانات التواصل، (٢) عنوان الوظيفة اللي بتقدمي عليها + ملخص مهاراتك، (٣) الخبرة العملية، (٤) التعليم.","الخبرة والتعليم بالترتيب العكسي: الأحدث الأول."],"q":"لو فتحتي CV بتاعك دلوقتي، أنهي جزء من الأربعة ناقص أو ضعيف؟"},{"t":"الدرس ٣ — Name and Contact Information","m":"Module 2 · السيرة الذاتية","s":["الاسم كامل: الاسم الأول، حرف الأب، اسم العائلة. الأفضل في وسط أعلى الصفحة وبخط أكبر أو عريض.","تحته العنوان البريدي، الإيميل، والتليفون.","الإيميل يبقى فيه اسمك — flowergirl123 مش مهني، sallysmith@email.com أيوه.","لو عندك أكتر من رقم، حطيهم — بيسهّلوا الوصول لك."],"q":"الإيميل اللي بتقدمي بيه شغلك فيه اسمك؟"},{"t":"الدرس ٤ — Key Words","m":"Module 2 · السيرة الذاتية","s":["الكلمات المفتاحية هي اللي صاحب العمل بيكتبها في الإعلان عن اللي بيدور عليه.","لازم تكرريها في الـCV والخطاب، لأن كتير من الشركات بتدور على الـCV بالكمبيوتر بالكلمات دي.","من غير الكلمات المفتاحية، الـCV ممكن ميتقريش أصلًا.","مثال من الإعلان: greeting clients، organizational skills، communication skills."],"q":"من إعلان شغل في مجالك، إيه ٣ كلمات مفتاحية لازم تكون في الـCV؟"},{"t":"الدرس ٥ — Headline and Summary","m":"Module 2 · السيرة الذاتية","s":["زمان كان فيه \"objective\"، دلوقتي الأفضل \"headline\": اسم الوظيفة اللي بتقدمي عليها، قصير ومحدد.","بعدها summary: فقرة قصيرة بأقوى مهاراتك وخبرتك، وبعدها نقاط بالمهارات.","لازم الاتنين يستخدموا كلمات الإعلان نفسه."],"q":"اكتبي الـheadline بتاعك في سطر واحد."},{"t":"الدرس ٦ — Work Experience","m":"Module 2 · السيرة الذاتية","s":["لكل شغل: المسمى الوظيفي، اسم جهة العمل، المكان، التواريخ، ووصف قصير للمهام.","الترتيب العكسي — الأحدث الأول. ينفع تحطي شغل تطوعي لو سميتي القسم Experience.","الوصف بنقاط (٣–٥ سطور)، كل نقطة فعل قوي: manage, develop, train. من غير نقطة في الآخر.","كن صادق في وصف مهامك — الشركات بتتأكد من جهات العمل القديمة.","ده الجزء اللي المصحح بيركز عليه أكتر حاجة."],"q":"اكتبي ٣ نقاط من شغلك الحالي تبدأ كل واحدة بفعل قوي."},{"t":"الدرس ٧ — Education","m":"Module 2 · السيرة الذاتية","s":["لكل مؤهل: اسم المدرسة/الجامعة، المكان، الدرجة، التخصص، وسنة التخرج. بالترتيب العكسي.","الدرجات الأمريكية: AA/AAS (سنتين)، BA/BS (٤ سنين)، MA/MS، MBA، PhD.","التقديرات والجوائز (زي Dean's List) اختيارية بس بتقوّي الصورة."],"q":"اكتبي سطر التعليم بتاعك بالشكل ده: الجامعة، المكان، الدرجة، التخصص، السنة."},{"t":"الدرس ٨ — Action Verbs","m":"Module 2 · السيرة الذاتية","s":["الأفعال العامة (worked, did, made) مش بتقول للمصحح حاجة.","الأفعال القوية محددة: developed بدل worked، increased بدل did، drafted بدل wrote، edited بدل changed.","الفعل القوي بيوضح مهارة، مش مجرد إنك كنت موجود."],"q":"بدّلي \"عملت شغل سوشيال ميديا\" بجملة فيها فعل قوي."},{"t":"الدرس ٩ — Complete Your Resume","m":"Module 2 · السيرة الذاتية","s":["الشكل: خط قياسي، نقط، مساحات بيضاء، عريض ومسافات بادئة.","اقري الـCV كذا مرة أو خلي حد يقراه: إملاء، نحو، ترقيم، حروف كبيرة.","فيه نوعين CV: Chronological (الأشهر — خبرة بالترتيب العكسي) و Functional (بيركز على القدرات أكتر من الخبرة، للحديثين التخرج أو اللي بعيدين عن سوق العمل).","لو هتبعتي بالبريد، ورق أحسن بيفرق."],"q":"CV بتاعك chronological ولا functional؟ وليه؟"}]};
+  function applyContent(s){
+    var c=null,i;
+    for(i=0;i<s.courses.length;i++){if(s.courses[i].key==="ecd"){c=s.courses[i];break;}}
+    if(!c){for(i=0;i<s.courses.length;i++){var nm=s.courses[i].name||"";if(nm.indexOf("English for Career Development")>=0){c=s.courses[i];break;}}}
+    var changed=false;
+    if(!c){if(s.ecdSeeded)return false;c={id:"c-ecd",name:ECD.name,plat:ECD.plat,url:"",time:"20:15",current:0,status:"active"};s.courses.push(c);changed=true;}
+    c.key="ecd";
+    if(c.ecdSig!==ECD.sig){
+      var k=Math.min(c.current||0,ECD.steps.length);
+      c.plan=ECD.steps.map(function(x){return x.t;});
+      c.steps=ECD.steps;c.ecdSig=ECD.sig;c.current=k;
+      if(k>=c.plan.length)c.status="done";else if(c.status==="done")c.status="active";
+      changed=true;
+    }
+    s.ecdSeeded=true;
+    return changed;
+  }
+  var state=load();
+  if(applyContent(state))save();
+  function load(){
+    try{
+      var r=localStorage.getItem(KEY);
+      if(r){var s=JSON.parse(r);if(!s.courses)s.courses=[];if(!s.log)s.log=[];
+        s.courses.forEach(function(c){if(c.id==="c1"||c.id==="c2"||c.id==="c3")c.demo=true;});
+        return s;}
+      var o=localStorage.getItem(OLD);
+      if(o){var t=JSON.parse(o);var out=JSON.parse(JSON.stringify(SEED));out.log=t.log||[];
+        if(t.courses&&t.courses.length){out.courses=t.courses.map(function(c){return {id:c.id,name:c.name,plat:c.plat,url:c.url,time:c.time||"20:15",plan:[c.next||"خطوة"],current:c.current||0,status:c.status||"active"};});}
+        return out;}
+      return JSON.parse(JSON.stringify(SEED));
+    }catch(e){return JSON.parse(JSON.stringify(SEED));}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("مش قادر أحفظ");}}
+  function $(id){return document.getElementById(id);}
+  function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});}
+  function units(c){return (c.plan&&c.plan.length)?c.plan.length:0;}
+  function cur(c){return Math.min(c.current||0,units(c));}
+  function unitLine(c){
+    var n=units(c),k=cur(c);
+    if(!n)return "من غير وحدات محددة";
+    if(k>=n)return "خلصتي الكورس ✓";
+    if(k===0)return "لسه ما بدأتيش · "+ar(n)+" وحدات";
+    return "الوحدة "+ar(k+1)+" من "+ar(n);
+  }
+  function nextTitle(c){
+    var k=cur(c),p=c.plan||[];
+    if(!p.length)return "من غير وحدات — افتحي الكورس وابدأي";
+    if(k>=p.length)return "الكورس خلص — راجعيه أو امسحيه";
+    return p[k]||("الوحدة "+ar(k+1));
+  }
+  function stepOf(c){var k=cur(c);return (c.steps&&c.steps[k])?c.steps[k]:null;}
+  function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function doneToday(cid){var k=dayKey();return state.log.some(function(l){return l.day===k&&l.course===cid;});}
+  function streak(){
+    var days={};state.log.forEach(function(l){days[l.day]=1;});
+    var n=0,d=new Date();
+    if(!days[dayKey(d)])d.setDate(d.getDate()-1);
+    while(days[dayKey(d)]){n++;d.setDate(d.getDate()-1);}
+    return n;
+  }
+  function active(){return state.courses.filter(function(c){return c.status==="active";});}
+  function openBtn(c,label){
+    if(!c.url)return '<span class="btn ghost" style="text-align:center;opacity:.6">اللينك مش متسجل</span>';
+    return '<a class="btn primary" style="text-align:center;text-decoration:none;display:block;line-height:1.4" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+label+'</a>';
+  }
+  function stepBlock(c){
+    var st=stepOf(c);if(!st)return "";
+    var out="";
+    if(st.m)out+='<p class="mod">'+esc(st.m)+'</p>';
+    if(st.s&&st.s.length)out+='<div class="sum">'+esc(st.s.join("\n"))+'</div>';
+    if(st.q)out+='<div class="q"><b>سؤالك:</b> '+esc(st.q)+'</div>';
+    return out;
+  }
+  function renderToday(){
+    var list=active().slice().sort(function(a,b){return (a.time||"23:59").localeCompare(b.time||"23:59");});
+    var box=$("todayBox");
+    var pending=list.filter(function(c){return !doneToday(c.id)&&cur(c)<units(c);});
+    if(!state.courses.length){box.innerHTML='<div class="empty">لسه مفيش كورس. روحي «الكورسات» وضيفي أول واحد.</div>';}
+    else if(!list.length){box.innerHTML='<div class="empty">مفيش كورس شغال. فعّلي واحد من «الكورسات».</div>';}
+    else if(!pending.length){box.innerHTML='<div class="today" style="border-color:#1f7a4d"><div class="time">تم لليوم ✓</div><h3>خلصتي كل خطوات النهاردة</h3><p class="step">استريحي، وبكرة خطوة جديدة.</p></div>';}
+    else{
+      var c=pending[0];
+      box.innerHTML='<div class="today"><div class="time">'+ar(c.time||"")+' · '+esc(c.plat||"")+'</div>'+
+        '<h3>'+esc(c.name)+'</h3><p class="step">'+esc(nextTitle(c))+'</p>'+
+        '<p class="plat">'+unitLine(c)+'</p>'+
+        stepBlock(c)+
+        (units(c)?'<div class="bar"><i style="width:'+Math.round((cur(c)/units(c))*100)+'%"></i></div>':'')+
+        '<div class="row">'+openBtn(c,"افتحي الكورس")+
+        '<button class="btn done" data-done="'+c.id+'">خلصت ✓</button></div></div>';
+      var b=box.querySelector("[data-done]");if(b)b.onclick=function(){complete(c.id);};
+    }
+    $("stStreak").textContent=ar(streak());
+    $("stDone").textContent=ar(state.courses.reduce(function(s,c){return s+cur(c);},0));
+    $("stActive").textContent=ar(active().length);
+    var nx=$("nextUp");
+    if(pending.length>1){
+      var rest=pending.slice(1,4);
+      nx.innerHTML=rest.map(function(c){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eef2f7"><span style="font-size:13.5px">'+esc(c.name)+'</span><span style="font-size:12px;color:#6b7a8c">'+ar(c.time||"")+'</span></div>';}).join("");
+      if(pending.length-1>rest.length){nx.innerHTML+='<div class="hint">وغيرها '+ar(pending.length-1-rest.length)+' كورسات</div>';}
+    } else { nx.innerHTML='<div class="empty" style="padding:12px">مفيش حاجة تانية النهاردة.</div>'; }
+  }
+  function complete(cid){
+    var c=byId(cid);if(!c)return;
+    if(doneToday(cid)){toast("مسجلة خلاص النهاردة");return;}
+    if(cur(c)>=units(c)){toast("الكورس خلص خلاص");return;}
+    state.log.push({day:dayKey(),course:cid,at:Date.now()});
+    c.current=cur(c)+1;
+    if(c.current>=units(c)){c.status="done";}
+    save();renderToday();renderCourses();
+    toast("اتسجلت ✓ الخطوة الجاية: "+nextTitle(c));
+  }
+  function renderCourses(){
+    var box=$("courseList");
+    var demos=state.courses.filter(function(c){return c.demo;}).length;
+    box.innerHTML=demos?('<div class="demoBar"><span>'+ar(demos)+' كورسات أمثلة — امسحيهم وابدئي بكورساتك</span><button id="btnClearDemo">شيل الأمثلة</button></div>'):'';
+    var cb=document.getElementById("btnClearDemo");
+    if(cb)cb.onclick=function(){
+      if(!confirm("تشيلي كورسات الأمثلة؟"))return;
+      state.courses=state.courses.filter(function(c){return !c.demo;});
+      save();renderCourses();renderToday();toast("اتشالوا ✓");
+    };
+    if(!state.courses.length){box.innerHTML='<div class="empty">مفيش كورسات بعد.</div>';return;}
+    state.courses.forEach(function(c){
+      var d=document.createElement("div");d.className="course";
+      var badge=(c.demo?'<span class="badge demo">مثال</span> ':'')+(c.status==="done"?'<span class="badge done">خلص</span>':(c.status==="active"?'<span class="badge active">شغال</span>':'<span class="badge">واقف</span>'));
+      var open=c.url?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener">افتح</a>':'<span class="hint" style="padding:6px 4px">اللينك مش متسجل</span>';
+      d.innerHTML='<div class="top"><h3>'+esc(c.name)+'</h3>'+badge+'</div>'+
+        '<div class="meta">'+esc(c.plat||"")+(c.time?" · "+ar(c.time):"")+' · '+unitLine(c)+'</div>'+
+        '<div class="next">'+esc(nextTitle(c))+'</div>'+
+        (units(c)?'<div class="bar"><i style="width:'+Math.round((cur(c)/units(c))*100)+'%"></i></div>':'')+
+        '<div class="acts">'+open+
+        '<button data-tog="'+c.id+'">'+(c.status==="active"?"وقّف":"فعّل")+'</button>'+
+        '<button data-edit="'+c.id+'">عدّل</button>'+
+        '<button data-del="'+c.id+'">امسح</button></div>';
+      box.appendChild(d);
+    });
+    box.querySelectorAll("[data-tog]").forEach(function(b){b.onclick=function(){var c=byId(b.getAttribute("data-tog"));c.status=c.status==="active"?"idle":"active";save();renderCourses();renderToday();};});
+    box.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(!confirm("تمسح الكورس؟"))return;state.courses=state.courses.filter(function(x){return x.id!==b.getAttribute("data-del");});save();renderCourses();renderToday();};});
+    box.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var c=byId(b.getAttribute("data-edit"));
+      var v=prompt("الوحدة الحالية (رقم)",String(cur(c)));if(v===null)return;
+      var k=parseInt(v,10);if(isNaN(k)||k<0||k>units(c)){toast("رقم مش صح");return;}
+      c.current=k;if(k>=units(c))c.status="done";else if(c.status==="done")c.status="active";
+      save();renderCourses();renderToday();toast("اتظبطت ✓");};});
+  }
+  function byId(id){return state.courses.filter(function(x){return x.id===id;})[0];}
+  function show(v){
+    ["today","courses","settings"].forEach(function(x){$("view-"+x).hidden=(x!==v);});
+    document.querySelectorAll("nav.tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-view")===v));});
+    if(v==="today")renderToday();
+    if(v==="courses")renderCourses();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-view"));};});
+  $("btnAdd").onclick=function(){
+    var n=$("cName").value.trim();if(!n){toast("اكتبي اسم الكورس");return;}
+    var plan=$("cPlan").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+    var wantUnits=parseInt($("cUnits").value,10);if(isNaN(wantUnits)||wantUnits<0)wantUnits=0;
+    if(!plan.length&&wantUnits>0){plan=new Array(wantUnits).fill("");}
+    var time=$("cTime").value.trim().replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});
+    if(!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time)){toast("الميعاد بالشكل 20:15");return;}
+    var curVal=parseInt($("cCurrent").value,10);if(isNaN(curVal)||curVal<0)curVal=0;
+    if(plan.length&&curVal>plan.length)curVal=plan.length;
+    state.courses.push({id:"c"+Date.now(),name:n,plat:$("cPlat").value.trim(),url:$("cUrl").value.trim(),time:time,plan:plan,current:curVal,status:(plan.length&&curVal>=plan.length)?"done":"active"});
+    ["cName","cPlat","cUrl","cPlan"].forEach(function(id){$(id).value="";});
+    $("cUnits").value="0";
+    $("cCurrent").value="0";
+    save();renderCourses();renderToday();toast("اتضاف ✓");show("courses");
+  };
+  $("btnExport").onclick=function(){var b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="courses-"+dayKey()+".json";a.click();URL.revokeObjectURL(a.href);toast("نزلت ✓");};
+  $("btnImport").onclick=function(){$("importFile").click();};
+  $("importFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);if(!s.courses)throw 0;state=s;if(!state.log)state.log=[];save();renderCourses();renderToday();toast("رجعت ✓");}catch(x){toast("الملف مش نسخة صحيحة");}};r.readAsText(f);};
+  $("btnReset").onclick=function(){if(!confirm("تصفير السلسلة (السجل بس، من غير ما تقدّم الكورسات ترجع)؟"))return;state.log=[];save();renderToday();toast("اتصفّر");};
+  renderToday();renderCourses();
+  function reloadFromStore(){
+    try{
+      var fresh=JSON.parse(localStorage.getItem(KEY)||"null");
+      if(fresh&&fresh.courses){state=fresh;if(!state.log)state.log=[];renderToday();renderCourses();}
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)reloadFromStore();});
+  window.addEventListener("storage",function(ev){if(ev.key===KEY)reloadFromStore();});
+  var SW_VER="courses-v3";
+  if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js?v="+SW_VER).catch(function(){});}catch(e){}}
+})();
+</script>
+</body>
+</html>
